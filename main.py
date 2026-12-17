@@ -1,6 +1,6 @@
 import os
 
-TEXT = 'const fs=require("fs");const rows=JSON.parse(fs.readFileSync(0,"utf8")||"[]");const seen=new Map();for(const r of rows){if(!seen.has(r.id))seen.set(r.id,r);}console.log(JSON.stringify([...seen.values()].sort((a,b)=>a.id-b.id)));'
+TEXT = 'const chunks=[];process.stdin.on("data",c=>chunks.push(c)).on("end",()=>{const rows=JSON.parse(Buffer.concat(chunks).toString("utf8")||"[]");const first=new Map();for(const r of rows)if(!first.has(r.id))first.set(r.id,r);process.stdout.write(JSON.stringify([...first.values()].sort((a,b)=>a.id-b.id)));});'
 
 def main() -> None:
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
